@@ -8,14 +8,25 @@ export function tabelaDaCategoria(nomeCategoria) {
 export function precoPelaTabela(tabela, quantidade) {
   const maior = Math.max(...Object.keys(tabela.precos).map(Number));
   if (quantidade <= maior) return tabela.precos[quantidade];
-  return quantidade * tabela.precoUnidadeAcima;
+  const faixa = tabela.faixasAcima
+    .filter((f) => quantidade >= f.aPartirDe)
+    .at(-1);
+  return quantidade * faixa.cada;
+}
+
+// Quantidades onde o preço por unidade pode mudar: as da tabela e o início
+// de cada faixa acima dela
+function quantidadesDaTabela(tabela) {
+  return [
+    ...Object.keys(tabela.precos).map(Number),
+    ...tabela.faixasAcima.map((f) => f.aPartirDe),
+  ];
 }
 
 // Menor preço por unidade da tabela e a partir de quantas unidades ele vale
 // (o "o preço cai até R$ X cada · levando N+" do card)
 export function menorPrecoUnitario(tabela) {
-  const quantidades = Object.keys(tabela.precos).map(Number);
-  quantidades.push(Math.max(...quantidades) + 1);
+  const quantidades = quantidadesDaTabela(tabela);
 
   let melhor = null;
   for (const quantidade of quantidades) {
@@ -43,9 +54,7 @@ export function proximaFaixa(item) {
   if (!tabela) return null;
 
   const atual = precoPelaTabela(tabela, item.quantidade) / item.quantidade;
-  const quantidades = Object.keys(tabela.precos).map(Number);
-  // Inclui a primeira quantidade acima da tabela (onde entra o preço extra)
-  quantidades.push(Math.max(...quantidades) + 1);
+  const quantidades = quantidadesDaTabela(tabela);
 
   for (const q of quantidades) {
     const cada = precoPelaTabela(tabela, q) / q;

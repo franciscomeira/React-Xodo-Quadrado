@@ -12,8 +12,9 @@ export const REGIAO_ENVIO = "Recife/PE e região metropolitana";
 // Hoje a mesma tabela vale para Bottons e Ímãs; para uma
 // categoria ter preços próprios, crie outra tabela igual a esta e use nela.
 // 7 e 9 não estavam na tabela original: usei o valor do meio entre os vizinhos.
-// Acima da maior quantidade, TODAS as unidades custam "precoUnidadeAcima".
-// Ex.: 11 bottons = 11 × R$ 10,90 = R$ 119,90
+// Acima da maior quantidade, TODAS as unidades custam o "cada" da maior faixa
+// de "faixasAcima" que a quantidade alcançou.
+// Ex.: 11 bottons = 11 × R$ 12,99 = R$ 142,89 · 20 bottons = 20 × R$ 10,90 = R$ 218,00
 const TABELA_PRECOS = {
   precos: {
     1: 1590,
@@ -27,7 +28,10 @@ const TABELA_PRECOS = {
     9: 11690,
     10: 12990,
   },
-  precoUnidadeAcima: 1090,
+  faixasAcima: [
+    { aPartirDe: 11, cada: 1299 },
+    { aPartirDe: 20, cada: 1090 },
+  ],
 };
 
 // Abas da vitrine. O "nome" precisa ser igual à categoria cadastrada no admin.
