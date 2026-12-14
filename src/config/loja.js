@@ -14,7 +14,7 @@ export const REGIAO_ENVIO = "Recife/PE e região metropolitana";
 // 7 e 9 não estavam na tabela original: usei o valor do meio entre os vizinhos.
 // Acima da maior quantidade, TODAS as unidades custam o "cada" da maior faixa
 // de "faixasAcima" que a quantidade alcançou.
-// Ex.: 11 bottons = 11 × R$ 12,99 = R$ 142,89 · 20 bottons = 20 × R$ 10,90 = R$ 218,00
+// Ex.: 11 bottons = 11 × R$ 12,90 = R$ 141,90 · 20 bottons = 20 × R$ 10,90 = R$ 218,00
 const TABELA_PRECOS = {
   precos: {
     1: 1590,
@@ -29,7 +29,7 @@ const TABELA_PRECOS = {
     10: 12990,
   },
   faixasAcima: [
-    { aPartirDe: 11, cada: 1299 },
+    { aPartirDe: 11, cada: 1290 },
     { aPartirDe: 20, cada: 1090 },
   ],
 };
